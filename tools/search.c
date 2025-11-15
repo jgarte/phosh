@@ -175,7 +175,7 @@ static void
 got_client (GObject *source, GAsyncResult *result, gpointer user_data)
 {
   g_autoptr (GError) error = NULL;
-  g_autoptr (PhoshSearchClient) client = NULL;
+  PhoshSearchClient *client;
   struct SearchData *data = user_data;
 
   client = phosh_search_client_new_finish (source, result, &error);

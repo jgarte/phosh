@@ -165,6 +165,7 @@ got_search (GObject *source, GAsyncResult *result, gpointer user_data)
   g_signal_connect (priv->server, "query-finished", G_CALLBACK (on_query_finished), data->self);
 
   g_task_return_boolean (data->task, TRUE);
+  g_object_unref (data->task);
 }
 
 
