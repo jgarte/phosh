@@ -18,4 +18,6 @@ struct _PhoshSearchApplicationClass
   GApplicationClass parent_class;
 };
 
+PhoshSearchApplication *phosh_search_application_new (const char *app_id, GApplicationFlags flags);
+
 G_END_DECLS

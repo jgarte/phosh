@@ -6,7 +6,7 @@ searchd_args = ['-DG_LOG_USE_STRUCTURED', '-DG_LOG_DOMAIN="mobi.phosh.Shell.Sear
 
 executable(
   'phosh-searchd',
-  ['searchd.c', 'search-provider.c'],
+  ['main.c', 'searchd.c', 'search-provider.c'],
   include_directories: [root_inc],
   dependencies: phosh_search_dep,
   c_args: searchd_args,
