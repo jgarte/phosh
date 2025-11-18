@@ -2,13 +2,19 @@ service_data = configuration_data()
 service_data.set('ABS_BUILDDIR', meson.project_build_root())
 
 dbus_interface = meson.project_source_root() / 'src' / 'dbus' / 'org.gnome.Shell.SearchProvider2.xml'
-service = 'org.gnome.Phosh.MockSearchProvider.service'
 
-configure_file(
-  input: service + '.in',
-  output: service,
-  configuration: service_data,
-)
+services = [
+  'org.gnome.Phosh.MockSearchProvider.service',
+  'mobi.phosh.Shell.Search.service',
+]
+
+foreach service : services
+  configure_file(
+    input: service + '.in',
+    output: service,
+    configuration: service_data,
+  )
+endforeach
 
 sources = files('testlib-search-provider-app.c'
 , 'testlib-search-provider.c')
