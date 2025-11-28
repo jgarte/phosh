@@ -24,6 +24,7 @@ struct _PhoshWifiHotspotQuickSetting {
   PhoshStatusIcon   *info;
   gboolean           connecting;
   PhoshWifiManager  *wifi;
+  GBinding          *binding;
 };
 
 G_DEFINE_TYPE (PhoshWifiHotspotQuickSetting, phosh_wifi_hotspot_quick_setting, PHOSH_TYPE_QUICK_SETTING);
@@ -61,7 +62,6 @@ update_info_cb (PhoshWifiHotspotQuickSetting *self)
 {
   gboolean wifi_enabled;
   gboolean hotspot_enabled;
-  const char *info;
   const char *icon_name;
   NMActiveConnectionState state;
 
@@ -72,10 +72,14 @@ update_info_cb (PhoshWifiHotspotQuickSetting *self)
   g_debug ("State: %d, Hotspot: %d Wi-Fi: %d", state, hotspot_enabled, wifi_enabled);
 
   /* Translators: A Wi-Fi hotspot */
-  if (hotspot_enabled)
-    info = _("Hotspot On");
-  else
-    info = _("Hotspot Off");
+  if (hotspot_enabled) {
+    self->binding = g_object_bind_property (self->wifi, "ssid",
+                                            self->info, "info",
+                                            G_BINDING_SYNC_CREATE);
+  } else {
+    g_clear_object (&self->binding);
+    phosh_status_icon_set_info (PHOSH_STATUS_ICON (self->info), _("Hotspot Off"));
+  }
 
   /* Show the acquiring icon only if the state change occurred
    * through user clicking the quick setting */
@@ -91,7 +95,6 @@ update_info_cb (PhoshWifiHotspotQuickSetting *self)
     self->connecting = FALSE;
   }
 
-  phosh_status_icon_set_info (PHOSH_STATUS_ICON (self->info), info);
   phosh_status_icon_set_icon_name (PHOSH_STATUS_ICON (self->info), icon_name);
 }
 
