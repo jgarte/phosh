@@ -19,15 +19,16 @@
  */
 
 struct _PhoshWifiHotspotQuickSetting {
-  PhoshQuickSetting  parent;
+  PhoshQuickSetting parent;
 
-  PhoshStatusIcon   *info;
-  gboolean           connecting;
-  PhoshWifiManager  *wifi;
-  GBinding          *binding;
+  PhoshStatusIcon  *info;
+  gboolean          connecting;
+  PhoshWifiManager *wifi;
+  GBinding         *binding;
 };
 
-G_DEFINE_TYPE (PhoshWifiHotspotQuickSetting, phosh_wifi_hotspot_quick_setting, PHOSH_TYPE_QUICK_SETTING);
+G_DEFINE_TYPE (PhoshWifiHotspotQuickSetting, phosh_wifi_hotspot_quick_setting,
+               PHOSH_TYPE_QUICK_SETTING);
 
 
 static void
