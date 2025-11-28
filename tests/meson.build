@@ -140,7 +140,17 @@ tests_unit = [
   'wall-clock',
 ]
 
-tests_searchd = ['search-result-meta', 'search-source', 'search-provider']
+tests_searchd = [
+  'search-result',
+  'search-result-content',
+  'search-result-frame',
+  'search-result-list',
+  'search-result-meta',
+  'search-result-source',
+  'search-source',
+  'search-provider',
+  'searchd',
+]
 
 tests_phoc = [
   'app-auth-prompt',
@@ -185,6 +195,7 @@ foreach test : tests_searchd
     ['test-@0@.c'.format(test)],
     c_args: test_cflags,
     pie: true,
+    link_with: phosh_searchd_lib,
     link_args: test_link_args,
     dependencies: [testlib_dep, test_stubs_dep, phosh_search_dep],
   )

@@ -19,8 +19,6 @@
 #include "searchd.h"
 #include "search-provider.h"
 
-#include <glib-unix.h>
-
 #include <search-source.h>
 #include <search-result-meta.h>
 
@@ -871,30 +869,11 @@ phosh_search_application_init (PhoshSearchApplication *self)
 }
 
 
-static gboolean
-on_shutdown_signal (gpointer user_data)
+PhoshSearchApplication *
+phosh_search_application_new (const char *app_id, GApplicationFlags flags)
 {
-  GApplication *app = G_APPLICATION (user_data);
-
-  g_debug ("Exiting gracefully.");
-
-  g_application_release (app);
-
-  return G_SOURCE_REMOVE;
-}
-
-
-int
-main (int argc, char **argv)
-{
-  g_autoptr (GApplication) app = NULL;
-
-  app = g_object_new (PHOSH_TYPE_SEARCH_APPLICATION,
-                      "application-id", "mobi.phosh.Shell.Search",
-                      "flags", G_APPLICATION_IS_SERVICE,
-                      NULL);
-  g_unix_signal_add (SIGTERM, on_shutdown_signal, app);
-  g_unix_signal_add (SIGINT, on_shutdown_signal, app);
-
-  return g_application_run (app, argc, argv);
+  return g_object_new (PHOSH_TYPE_SEARCH_APPLICATION,
+                       "application-id", app_id,
+                       "flags", flags,
+                       NULL);
 }

@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=mobi.phosh.Shell.Search
+Exec=@ABS_BUILDDIR@/searchd/phosh-searchd
